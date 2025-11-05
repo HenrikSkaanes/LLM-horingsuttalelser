@@ -1,6 +1,13 @@
-# PDF Analyzer - AI-Powered Document Analysis
+# 📄 PDF Analyzer - AI-Powered Document Analysis
 
-An intelligent PDF document analyzer that extracts insights, key information, and structured analysis using Azure Document Intelligence and Azure OpenAI.
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Streamlit](https://img.shields.io/badge/streamlit-1.28+-red.svg)](https://streamlit.io/)
+[![Azure](https://img.shields.io/badge/azure-AI%20Services-0078D4.svg)](https://azure.microsoft.com/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+An intelligent PDF document analyzer that extracts insights, key information, and structured analysis using **Azure Document Intelligence** and **Azure OpenAI**.
+
+![PDF Analyzer Demo](https://via.placeholder.com/800x400/0078D4/FFFFFF?text=PDF+Analyzer+Demo)
 
 ## 🌟 Features
 
