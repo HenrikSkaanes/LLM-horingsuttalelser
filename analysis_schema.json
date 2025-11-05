@@ -1,0 +1,108 @@
+{
+  "name": "analyze_pdf_document",
+  "description": "Analyze a PDF document and extract structured insights with exact quotes and page references",
+  "instructions": {
+    "quote_extraction": "Extract VERBATIM quotes (20-50 words) exactly as they appear in the document. Do not paraphrase or modify the text.",
+    "page_references": "Verify page numbers using the markdown page markers. Always provide accurate page numbers for where the quote was found.",
+    "importance_levels": {
+      "high": "Critical information, major findings, key decisions, significant risks or opportunities",
+      "medium": "Important context, supporting details, notable observations",
+      "low": "Minor points, supplementary information, background details"
+    },
+    "document_types": [
+      "contract",
+      "financial_report",
+      "technical_document",
+      "legal_document",
+      "research_paper",
+      "business_report",
+      "invoice",
+      "form",
+      "presentation",
+      "other"
+    ],
+    "analysis_guidelines": {
+      "summary": "Provide a clear, concise 2-3 sentence overview that captures the document's main purpose and key points",
+      "insights": "Extract 3-7 most important findings. Each insight should be actionable and supported by evidence",
+      "topics": "List 3-10 main topics or themes covered in the document",
+      "confidence": "Rate your confidence in the analysis quality from 0.0 (no confidence) to 1.0 (very confident)"
+    }
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "summary": {
+        "type": "string",
+        "description": "A 2-3 sentence overview of the document that captures its main purpose and key points"
+      },
+      "key_insights": {
+        "type": "array",
+        "description": "Array of 3-7 most important findings from the document",
+        "minItems": 3,
+        "maxItems": 7,
+        "items": {
+          "type": "object",
+          "properties": {
+            "insight": {
+              "type": "string",
+              "description": "Clear, concise statement of the finding or observation"
+            },
+            "supporting_quote": {
+              "type": "string",
+              "description": "Exact verbatim quote from the document (20-50 words) that supports this insight"
+            },
+            "page_reference": {
+              "type": "integer",
+              "description": "The page number where this quote appears",
+              "minimum": 1
+            },
+            "importance_level": {
+              "type": "string",
+              "description": "Importance classification of this insight",
+              "enum": ["high", "medium", "low"]
+            }
+          },
+          "required": ["insight", "supporting_quote", "page_reference", "importance_level"]
+        }
+      },
+      "document_classification": {
+        "type": "string",
+        "description": "Category that best describes this document type",
+        "enum": [
+          "contract",
+          "financial_report",
+          "technical_document",
+          "legal_document",
+          "research_paper",
+          "business_report",
+          "invoice",
+          "form",
+          "presentation",
+          "other"
+        ]
+      },
+      "topics_covered": {
+        "type": "array",
+        "description": "List of main topics or themes covered in the document",
+        "minItems": 3,
+        "maxItems": 10,
+        "items": {
+          "type": "string"
+        }
+      },
+      "confidence_score": {
+        "type": "number",
+        "description": "AI confidence in the analysis quality (0.0 to 1.0)",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "required": [
+      "summary",
+      "key_insights",
+      "document_classification",
+      "topics_covered",
+      "confidence_score"
+    ]
+  }
+}
