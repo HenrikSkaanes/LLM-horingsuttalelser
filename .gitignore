@@ -28,8 +28,6 @@ wheels/
 
 # Extracted documents and analyses (optional: remove if you want to track)
 extracted_documents/
-*.md
-*_analysis.json
 
 # IDE
 .vscode/
